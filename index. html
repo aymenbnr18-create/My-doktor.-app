@@ -1,0 +1,304 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طبيبك الذكي | MyDoctor</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --surface-color: #f2f7fafd;
+            --primary-color: #0288d1;
+            --primary-light: #e1f5fe;
+            --text-main: #1a252c;
+            --text-sub: #61737e;
+            --accent-color: #26a69a;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--surface-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 410px;
+            background: var(--bg-color);
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(2, 136, 209, 0.08);
+            padding: 30px 24px;
+            box-sizing: border-box;
+            border: 1px solid rgba(2, 136, 209, 0.1);
+        }
+
+        .logo-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo-header h1 {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin: 0 0 8px 0;
+            font-weight: 800;
+        }
+
+        .logo-header p {
+            color: var(--text-sub);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1.5px solid #e0e6e1;
+            background-color: var(--surface-color);
+            color: var(--text-main);
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: var(--bg-color);
+            box-shadow: 0 0 0 4px rgba(2, 136, 209, 0.15);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border-radius: 14px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 5px 15px rgba(2, 136, 209, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: #0277bd;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #b3e5fc;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .spec-item {
+            background: var(--surface-color);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid rgba(2, 136, 209, 0.05);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .spec-item:hover {
+            border-color: var(--primary-color);
+            background: var(--primary-light);
+        }
+
+        .spec-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .spec-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            color: var(--text-sub);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    
+    <!-- شاشة تسجيل الدخول وإنشاء الحساب -->
+    <div id="login-screen">
+        <div class="logo-header">
+            <h1>طبيبك الذكي 🩺</h1>
+            <p>استشارات طبية وحجز مواعيد بكل سهولة</p>
+        </div>
+        
+        <div class="input-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="email" placeholder="name@example.com">
+        </div>
+        
+        <div class="input-group">
+            <label>كلمة المرور</label>
+            <input type="password" id="password" placeholder="••••••••">
+        </div>
+        
+        <button class="btn-primary" onclick="loginUser()">دخول الحساب 🔑</button>
+        <div class="divider">أو إذا كنت مستخدمًا جديدًا</div>
+        <button class="btn-secondary" onclick="registerUser()">إنشاء حساب جديد ✨</button>
+    </div>
+
+    <!-- لوحة تحكم المريض بعد الدخول المتصلة بـ Firebase -->
+    <div id="dashboard-screen" class="hidden">
+        <div class="logo-header" style="margin-bottom: 20px; text-align: right;">
+            <h1 style="font-size: 22px;">مرحباً بك 👋</h1>
+            <p id="user-email-display"></p>
+        </div>
+        
+        <p style="font-weight: 700; margin-bottom: 12px; font-size: 15px;">اختر التخصص الطبي:</p>
+        <div class="spec-grid">
+            <div class="spec-item" onclick="selectSpec('طب الأطفال')">
+                <div class="spec-icon">👶</div>
+                <div class="spec-title">طب الأطفال</div>
+            </div>
+            <div class="spec-item" onclick="selectSpec('طب الأسنان')">
+                <div class="spec-icon">🦷</div>
+                <div class="spec-title">طب الأسنان</div>
+            </div>
+            <div class="spec-item" onclick="selectSpec('الطب الباطني')">
+                <div class="spec-icon">🫁</div>
+                <div class="spec-title">الطب الباطني</div>
+            </div>
+            <div class="spec-item" onclick="selectSpec('طب العظام')">
+                <div class="spec-icon">🦴</div>
+                <div class="spec-title">طب العظام</div>
+            </div>
+        </div>
+        
+        <!-- نموذج حجز موعد عيادة -->
+        <div id="booking-form" class="hidden">
+            <p style="font-weight: 700; margin: 0 0 12px 0; font-size: 15px; color: var(--primary-color);">حجز موعد في قسم: <span id="selected-spec-name"></span></p>
+            
+            <div class="input-group">
+                <label>اختر التاريخ</label>
+                <input type="date" id="appointment-date">
+            </div>
+            
+            <button class="btn-primary" onclick="bookAppointment()">تأكيد حجز الموعد 📅</button>
+        </div>
+        
+        <button class="btn-secondary" onclick="logoutUser()" style="margin-top: 30px; background-color: #ffebee; color: #e53935;">تسجيل الخروج 🚪</button>
+    </div>
+</div>
+
+<!-- استدعاء مكتبات الخوادم لـ Firebase -->
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+
+<script>
+    // إعدادات السيرفر المتصل بـ Firebase الخاص بك
+    const firebaseConfig = {
+        apiKey: "AIzaSyBsmt-eq2HTM5doBq031DZGPmkv-iuH1KI",
+        authDomain: "://firebaseapp.com",
+        projectId: "ecosystem-c3cc4",
+        storageBucket: "ecosystem-c3cc4.firebasestorage.app",
+        messagingSenderId: "590924866474",
+        appId: "1:590924866474:web:c2204300eb0317672641d3"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    let currentSpec = "";
+
+    auth.onAuthStateChanged(user => {
+        if (user) {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dashboard-screen').classList.remove('hidden');
+            document.getElementById('user-email-display').innerText = user.email;
+        } else {
+            document.getElementById('dashboard-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+    });
+
+    function registerUser() {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        if(!email || !password) return alert('برجاء ملء البيانات أولاً');
+
+        auth.createUserWithEmailAndPassword(email, password)
+            .then(() => alert('تم إنشاء حسابك الطبي بنجاح!'))
+            .catch(err => alert('خطأ: ' + err.message));
+    }
+
+    function loginUser() {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        if(!email || !password) return alert('برجاء ملء البيانات أولاً');
+
+        auth.signInWithEmailAndPassword(email, password)
+            .catch(err => alert('خطأ في الدخول: ' + err.message));
+    }
+
+    function selectSpec(specName) {
+        currentSpec = specName;
+        document.getElementById('selected-spec-name').innerText = specName;
+        document.getElementById('booking-form').classList.remove('hidden');
+    }
+
+    function bookAppointment() {
+        const date = document.getElementById('appointment-date').value;
+        const user = auth.currentUser;
+
+        if(!date) return alert('الرجاء اختيار تاريخ الموعد');
+
+        if(user) {
+            // حفظ الموعد في جدول المواعيد على السيرفر برقم المريض وتخصصه
+            db.collection("appointments").add({
+                userId: user.uid,
+                userEmail: user.email,specialty: currentSpec,appointmentDate: date,status: "مؤكد"}).then(() => {alert(تم حجز موعدك بنجاح في قسم ${currentSpec} بتاريخ ${date} 🎉);document.getElementById('appointment-date').value = '';document.getElementById('booking-form').classList.add('hidden');}).catch(err => alert('خطأ في الحجز: ' + err.message));}}function logoutUser() {auth.signOut();}
